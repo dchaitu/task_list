@@ -18,21 +18,27 @@ const MainPage = () => {
 
     return (
         <div className="landing-container">
-            <header className="landing-header">
-                <h1>To do List</h1>
-                
+            {/*<header className="landing-header">*/}
+                <div className="flex justify-between w-full bg-black p-4">
+                    <div>
+                        <h1 className="text-white">To do List</h1>
+                    </div>
+
                 {/* navlink to login */}
-                <Link to="/register" className="login-button"
-                    onClick={handleSignUpClick}>
-                    Sign Up
-                </Link>
+                    <div>
+                    <Link to="/register" className="login-button"
+                        onClick={handleSignUpClick}>
+                        Sign Up
+                    </Link>
 
-                <Link to="/login" className="login-button"
-                    onClick={handleLoginClick}>
-                    Login
-                </Link>
+                    <Link to="/login" className="login-button"
+                        onClick={handleLoginClick}>
+                        Login
+                    </Link>
+                    </div>
+                </div>
 
-            </header>
+            {/*</header>*/}
             <main className="landing-content">
                 <h2>To do List</h2>
                 <p>

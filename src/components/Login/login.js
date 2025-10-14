@@ -41,6 +41,7 @@ const Login = () => {
             if (response.ok) {
                 localStorage.setItem('access_token', data.access);
                 localStorage.setItem('refresh', data.refresh);
+                localStorage.setItem('username', username);
                 console.log("Login successful, navigating to tasks");
                 navigate('/tasks');
             } else {

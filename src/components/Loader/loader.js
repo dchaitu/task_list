@@ -1,12 +1,13 @@
-import {ThreeDots} from "react-loader-spinner";
+import { Oval} from "react-loader-spinner";
 
 
 const Loader = () => (
         <div className="flex container-fluid justify-center items-center h-screen">
-            <ThreeDots
-                height="180"
-                width="180"
-                color="#9AD0E9"
+            <Oval
+                height="80"
+                width="80"
+                color="white"
+                secondaryColor="black"
                 ariaLabel="loading"
             />
         </div>

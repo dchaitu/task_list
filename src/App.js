@@ -8,6 +8,8 @@ import AddTaskUser from "./components/AddTaskUser/addTaskUser";
 import UserContextProvider from "./context/UserContextProvider";
 import {useEffect, useState} from "react";
 import SelectUserName from "./components/SelectUserName/selectUserName";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import Loader from "./components/Loader/loader";
 
 const App = () => {
     const [userDetails, setUserDetails] = useState([]);
@@ -46,11 +48,14 @@ const App = () => {
           <UserContextProvider value={{userDetails, updateUserDetails}}>
         <Routes>
           <Route exact path="/login" element={<Login />} />
-          <Route exact path="/tasks" element={<Tasks />} />
           <Route exact path="/register" element={<Register/>} />
           <Route exact path="/" element={<MainPage/>} />
-          <Route exact path="/add" element={<AddTaskUser />} />
+            <Route path="/" element={<ProtectedRoute />} >
+                <Route exact path="/tasks" element={<Tasks />} />
+                <Route exact path="/add" element={<AddTaskUser />} />
+            </Route>
           <Route exact path="/set-username" element={<SelectUserName/>} />
+            <Route exact path="/loader" element={<Loader/>} />
         </Routes>
           </UserContextProvider>
       </Router>
