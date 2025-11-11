@@ -3,6 +3,7 @@ import { useGoogleLogin } from '@react-oauth/google';
 import {FcGoogle} from "react-icons/fc";
 import {useNavigate} from "react-router-dom";
 import {Separator} from "../ui/separator";
+import {REST_API} from "../../constants/constants";
 
 export const GoogleLogin = () => {
     const navigate = useNavigate();
@@ -10,7 +11,7 @@ export const GoogleLogin = () => {
         console.log(codeResponse);
         const authorizationCode = codeResponse.code;
         try {
-            const response = await fetch('http://127.0.0.1:8000/rest-auth/google/', {
+            const response = await fetch(`${REST_API}/rest-auth/google/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

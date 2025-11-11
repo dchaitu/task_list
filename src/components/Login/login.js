@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import GoogleLogin from '../GoogleLogin/googleLogin';
 import ReCAPTCHA from 'react-google-recaptcha';
-import {clientId, sitekey} from "../../constants/constants";
+import {clientId, REST_API, sitekey} from "../../constants/constants";
 import './login.css'
 import {Button} from "../ui/button";
 
@@ -22,7 +22,7 @@ const Login = () => {
             return;
         }
         try {
-            const response = await fetch('http://127.0.0.1:8000/login/', {
+            const response = await fetch(`${REST_API}/login/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

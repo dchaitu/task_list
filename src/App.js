@@ -10,34 +10,35 @@ import {useEffect, useState} from "react";
 import SelectUserName from "./components/SelectUserName/selectUserName";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import Loader from "./components/Loader/loader";
+import {REST_API} from "./constants/constants";
 
 const App = () => {
     const [userDetails, setUserDetails] = useState([]);
 
-    const verifyToken = async () => {
-        const accessToken = localStorage.getItem('access_token');
-        const username = localStorage.getItem('username');
-        const response = await fetch("http://localhost:8000/token-verify/", {
-            method: "POST",
-            headers: {
-                'Content-type': 'application/json',
-            },
-            body: JSON.stringify({
-                token: accessToken,
-            })
-        })
-        if (response.ok) {
-            setUserDetails({...userDetails, access_token:accessToken,username:username})
-        }
-        else{
-            setUserDetails({...userDetails, access_token:null,username:null});
-        }
-
-
-    }
-    useEffect(() => {
-        verifyToken();
-    }, []);
+    // const verifyToken = async () => {
+    //     const accessToken = localStorage.getItem('access_token');
+    //     const username = localStorage.getItem('username');
+    //     const response = await fetch(`${REST_API}/token-verify/`, {
+    //         method: "POST",
+    //         headers: {
+    //             'Content-type': 'application/json',
+    //         },
+    //         body: JSON.stringify({
+    //             token: accessToken,
+    //         })
+    //     })
+    //     if (response.ok) {
+    //         setUserDetails({...userDetails, access_token:accessToken,username:username})
+    //     }
+    //     else{
+    //         setUserDetails({...userDetails, access_token:null,username:null});
+    //     }
+    //
+    //
+    // }
+    // useEffect(() => {
+    //     verifyToken();
+    // }, []);
 
     const updateUserDetails = async (value) => {
         setUserDetails(value);

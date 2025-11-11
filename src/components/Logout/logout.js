@@ -1,26 +1,28 @@
 
 import { useNavigate } from 'react-router-dom';
+import {REST_API} from "../../constants/constants";
 
 const Logout = (props) => {
     const navigate = useNavigate();
 
     const handleLogout = async () => {
         try {
-            const access = localStorage.getItem("access_token");
-            if (!access) {
+            const accessToken = localStorage.getItem('access_token');
+
+            if (!accessToken) {
                 navigate("/login");
             }
             // Get token from localStorage
-            const response = await fetch("http://127.0.0.1:8000/logout/", {
+            const response = await fetch(`${REST_API}/logout/`, {
                 method: "GET",
                 headers: {
-                    'Authorization': `Bearer ${access}`,  // Send token in headers
+                    'Authorization': `Bearer ${accessToken}`,
                 }
             });
-            console.log(access)
+            console.log(accessToken)
 
 
-            if (response.ok ||access) {
+            if (response.ok ||accessToken) {
                 // Remove the token from localStorage
                 localStorage.removeItem('access_token');
                 localStorage.removeItem('username');

@@ -1,7 +1,8 @@
-const addTask = async (taskData) => {
-    const access = localStorage.getItem('access_token');  // Assuming token is stored in localStorage
+import {REST_API} from "../../constants/constants";
 
-    if (!access) {
+const addTask = async (taskData) => {
+    const accessToken = localStorage.getItem('access_token');
+    if (!accessToken) {
         console.log('User is not authenticated');
         return;
     }
@@ -9,20 +10,18 @@ const addTask = async (taskData) => {
     try {
         console.log("taskData:- ", taskData);
         const response = await fetch(
-            'http://127.0.0.1:8000/add/',
+            `${REST_API}/add/`,
             {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${access}`,  // Pass the token in the Authorization header
+                    'Authorization': `Bearer ${accessToken}`,  // Pass the token in the Authorization header
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify(taskData),
-                // The task data (e.g., title, label, status, priority)
-
             }
         );
 
-        console.log('Task added successfully:', response);
+        console.log('TaskItem added successfully:', response);
         // navigate('/tasks');
 
     } catch (error) {

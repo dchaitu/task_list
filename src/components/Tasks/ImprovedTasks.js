@@ -4,14 +4,13 @@ import PropTypes from 'prop-types';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
 import { sortTasksByField } from "../../constants/constantFunctions";
 import Header from "../Header/header";
-import Task from "../Task/task";
+import TaskItem from "../TaskItem/taskItem";
 import Paginate from "../Paginate/paginate";
 import Loader from "../Loader/loader";
-import { labels } from "../../constants/constants";
+import {labels, REST_API} from "../../constants/constants";
 
 // Constants
 const RECORDS_PER_PAGE = 10;
-const API_BASE_URL = "http://127.0.0.1:8000";
 
 // Custom hook for fetching tasks
 const useTasks = () => {
@@ -30,7 +29,7 @@ const useTasks = () => {
         throw new Error('No access token found');
       }
 
-      const response = await fetch(`${API_BASE_URL}/tasks/`, {
+      const response = await fetch(`${REST_API}/tasks/`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -98,7 +97,7 @@ const TaskTable = ({
   return (
     <>
       {currentTasks.map(task => (
-        <Task
+        <TaskItem
           key={task.task_id}
           taskId={task.task_id}
           taskName={task.task_id}

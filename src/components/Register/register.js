@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {useNavigate} from "react-router-dom";
 import ReCAPTCHA from 'react-google-recaptcha';
-import {sitekey} from "../../constants/constants";
+import {REST_API, sitekey} from "../../constants/constants";
 import {Button} from "../ui/button";
 
 const Register = () => {
@@ -17,7 +17,7 @@ const Register = () => {
 
     const handleSubmit = async e => {
         e.preventDefault();
-        const response = await fetch('http://localhost:8000/register/', {
+        const response = await fetch(`${REST_API}/register/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

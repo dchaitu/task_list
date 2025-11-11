@@ -4,8 +4,8 @@ import {sortTasksByField} from "../../constants/constantFunctions";
 import Paginate from "../Paginate/paginate";
 import Header from "../Header/header";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow,} from "../ui/table"
-import Task from "../Task/task";
-import {labels} from "../../constants/constants";
+import TaskItem from "../TaskItem/taskItem";
+import {labels, REST_API} from "../../constants/constants";
 import {DropdownMenuColumn} from "../DropdownMenuColumn/dropdownMenuColumn";
 import CheckboxComponent from "../CheckboxComponent/checkboxComponent";
 import Loader from "../Loader/loader";
@@ -27,11 +27,16 @@ const Tasks = () => {
 
     const navigate = useNavigate();
 
+    const handleTaskAdded = (newTask) => {
+        setAllTasks(prevTasks => [newTask, ...prevTasks]);
+        setCurrentTasks(prevTasks => [newTask, ...prevTasks]);
+    };
+
     const fetchAllTasks = useCallback(async () => {
         try {
             const access = localStorage.getItem("access_token");
             const resp = await fetch(
-                "http://127.0.0.1:8000/tasks/",
+                `${REST_API}/tasks/`,
                 {
                     method: "GET",
                     headers: {
@@ -55,8 +60,8 @@ const Tasks = () => {
     }, []);
 
     useEffect(() => {
-        const token = localStorage.getItem('access_token');
-        if (!token) {
+        const accessToken = localStorage.getItem('access_token');
+        if (!accessToken) {
             navigate('/login');
         } else {
             fetchAllTasks().then(data => {
@@ -270,19 +275,19 @@ const Tasks = () => {
                                 </TableRow>
                             ) : (
                                 displayTasks.map(task => (
-                                    <Task key={task["task_id"]}
-                                          taskId={task["task_id"]}
-                                          taskName={task["task_id"]}
-                                          taskTag={task["label"]}
-                                          taskTitle={task["title"]}
-                                          taskStatus={task["status"]}
-                                          taskPriority={task["priority"]}
-                                          selectTask={() => getSelectedTask(task["task_id"])}
-                                          showTitleCol={showTitleCol}
-                                          showStatusCol={showStatusCol}
-                                          showPriorityCol={showPriorityCol}
-                                          isCheckboxSelected={selectedTasksPerPage[currentPage]?.includes(task['task_id'])}
-                                          labels={labels}
+                                    <TaskItem key={task["task_id"]}
+                                              taskId={task["task_id"]}
+                                              taskName={task["task_id"]}
+                                              taskTag={task["label"]}
+                                              taskTitle={task["title"]}
+                                              taskStatus={task["status"]}
+                                              taskPriority={task["priority"]}
+                                              selectTask={() => getSelectedTask(task["task_id"])}
+                                              showTitleCol={showTitleCol}
+                                              showStatusCol={showStatusCol}
+                                              showPriorityCol={showPriorityCol}
+                                              isCheckboxSelected={selectedTasksPerPage[currentPage]?.includes(task['task_id'])}
+                                              labels={labels}
                                     />
                                 ))
                             )}

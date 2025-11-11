@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import { useNavigate } from 'react-router-dom';
+import {REST_API} from "../../constants/constants";
 
 
 const SelectUserName = () => {
@@ -12,7 +13,7 @@ const SelectUserName = () => {
         setUsername(username);
         const accessToken = localStorage.getItem('access_token');
         try{
-            const response = await fetch('http://127.0.0.1:8000/set-username/', {
+            const response = await fetch(`${REST_API}/set-username/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
