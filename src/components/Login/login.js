@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import GoogleLogin from '../GoogleLogin/googleLogin';
 import ReCAPTCHA from 'react-google-recaptcha';
-import {clientId, REST_API, sitekey} from "../../constants/constants";
+import {clientId, REST_API, siteKey} from "../../constants/constants";
 import './login.css'
 import {Button} from "../ui/button";
 
@@ -92,7 +92,7 @@ const Login = () => {
                     </div>
                     <div className="p-2">
                         <ReCAPTCHA
-                            sitekey={sitekey}
+                            sitekey={siteKey}
                             onChange={(value) => onClickCaptchaButton(value)}
                         />
                     </div>

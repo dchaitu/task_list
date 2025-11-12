@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {useNavigate} from "react-router-dom";
 import ReCAPTCHA from 'react-google-recaptcha';
-import {REST_API, sitekey} from "../../constants/constants";
+import {REST_API, siteKey} from "../../constants/constants";
 import {Button} from "../ui/button";
 
 const Register = () => {
@@ -93,7 +93,7 @@ const Register = () => {
 
                     <div>
                         <ReCAPTCHA
-                            sitekey={sitekey}
+                            sitekey={siteKey}
                             onChange={(value) => setRecaptchaValue(value)}
                         />
                         <div className="flex flex-wrap p-2 items-center gap-2 md:flex-row">

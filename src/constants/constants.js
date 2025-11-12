@@ -83,7 +83,8 @@ export const allPriorities = [
 
 ]
 
-export const sitekey = "6LesLmYrAAAAAN0cJ_roYQifdmm9fqOfoyAPrT-L";
+export const siteKey = "6Lcp4Y0rAAAAAD_kq7y5aB5QlfGM5QLlbxywSlBu";
+export const secretKey = "6Lcp4Y0rAAAAAMx574CaTgPELQT7aT24Aprreo84";
 export const clientId = "1035856167913-ud9a4gnm5amkmt2ea3ci3gsdkpia2jk2.apps.googleusercontent.com";
 export const REST_API =  "https://0ewg58mcoe.execute-api.us-east-1.amazonaws.com/dev";
 // export const REST_API =  "http://127.0.0.1:8000"
